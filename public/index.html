@@ -1,0 +1,371 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SocialFlow — Automation Studio</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app">
+
+  <aside class="sidebar">
+    <div class="brand">
+      <span class="brand-icon">✦</span>
+      <div>
+        SocialFlow
+        <small>AUTOMATION STUDIO</small>
+      </div>
+    </div>
+
+    <div class="nav-label">WORKSPACE</div>
+
+    <nav id="nav">
+      <button class="nav active" data-page="dashboard">
+        <span>◫</span> Overview
+      </button>
+      <button class="nav" data-page="upload">
+        <span>⊕</span> Create post
+      </button>
+      <button class="nav" data-page="media">
+        <span>▧</span> Media library
+      </button>
+      <button class="nav" data-page="posts">
+        <span>▤</span> Post history
+      </button>
+      <button class="nav" data-page="accounts">
+        <span>◎</span> Social accounts
+      </button>
+      <button class="nav" data-page="workflows">
+        <span>⌁</span> Workflows
+      </button>
+    </nav>
+
+    <div class="side-bottom">
+      <div class="status-dot"></div>
+      <div>
+        <strong>MySQL connected data</strong>
+        <small>Live API status shown above</small>
+      </div>
+    </div>
+  </aside>
+
+  <main class="main">
+
+    <header class="top">
+      <div>
+        <div class="eyebrow">SOCIAL MEDIA MANAGEMENT</div>
+        <h1 id="heading">Overview</h1>
+        <p id="subtitle">
+          Your publishing workspace, all in one place.
+        </p>
+      </div>
+
+      <div class="top-actions">
+        <span id="api-status" class="pill">
+          Checking connection…
+        </span>
+        <button class="primary" id="new-post">
+          + New post
+        </button>
+      </div>
+    </header>
+
+    <div id="error" class="error hidden" role="alert"></div>
+
+    <!-- DASHBOARD -->
+    <section class="page active" id="dashboard">
+      <div class="welcome">
+        <div>
+          <span class="tag">
+            ✦ AUTOMATION CONTROL CENTER
+          </span>
+          <h2>Make every post count.</h2>
+          <p>
+            Track your content, connected accounts and
+            automation activity in one clean workspace.
+          </p>
+          <button class="white-button" data-go="posts">
+            Explore post history →
+          </button>
+        </div>
+
+        <div class="welcome-art">
+          <div class="orbit">✦</div>
+          <div class="art-card">
+            ↗ <strong>Publish smarter</strong>
+            <small>Organize · Track · Analyze</small>
+          </div>
+        </div>
+      </div>
+
+      <div class="stats">
+        <article class="stat">
+          <div class="stat-top">
+            Total posts <span>▤</span>
+          </div>
+          <strong id="total-posts">—</strong>
+          <small>Database records</small>
+        </article>
+
+        <article class="stat">
+          <div class="stat-top">
+            Published status <span>✓</span>
+          </div>
+          <strong id="published-posts">—</strong>
+          <small>As recorded in MySQL</small>
+        </article>
+
+        <article class="stat">
+          <div class="stat-top">
+            Social accounts <span>◎</span>
+          </div>
+          <strong id="total-accounts">—</strong>
+          <small>Linked account records</small>
+        </article>
+
+        <article class="stat">
+          <div class="stat-top">
+            Workflow runs <span>⌁</span>
+          </div>
+          <strong id="total-workflows">—</strong>
+          <small>Recorded executions</small>
+        </article>
+      </div>
+
+      <div class="split">
+        <article class="panel">
+          <div class="panel-head">
+            <div>
+              <h3>Recent posts</h3>
+              <p>Latest entries from your database</p>
+            </div>
+            <button class="link-btn" data-go="posts">
+              View all →
+            </button>
+          </div>
+          <div id="recent-posts" class="table-wrap"></div>
+        </article>
+
+        <article class="panel">
+          <div class="panel-head">
+            <div>
+              <h3>Platform activity</h3>
+              <p>Based on saved account records</p>
+            </div>
+          </div>
+          <div id="platform-summary" class="platform-list"></div>
+        </article>
+      </div>
+    </section>
+
+    <!-- CREATE POST -->
+    <section class="page" id="upload">
+      <div class="section-head">
+        <h2>Create a post</h2>
+        <p>
+          Prepare and preview your content, or send a
+          supported image URL through n8n to Google Drive.
+          Social media publishing is not yet enabled.
+        </p>
+      </div>
+
+      <div class="form-layout">
+
+        <article class="panel">
+          <h3>Media and caption</h3>
+
+          <div class="drop" id="drop">
+            <div class="drop-icon">↑</div>
+            <strong>Choose a photo or video</strong>
+            <p>
+              JPG, PNG, MP4 or other browser-supported media
+            </p>
+            <input
+              id="file"
+              type="file"
+              accept="image/*,video/*"
+            >
+          </div>
+
+          <div id="preview" class="preview hidden"></div>
+
+          <label for="caption">Caption</label>
+          <textarea
+            id="caption"
+            placeholder="Write something worth sharing…"
+            maxlength="2200"
+          ></textarea>
+
+          <div class="count">
+            <span id="char-count">0</span> / 2200
+          </div>
+
+          <label for="platform-select">Platform</label>
+          <select id="platform-select">
+            <option>Instagram</option>
+            <option>Facebook</option>
+          </select>
+
+          <!-- Existing local preview -->
+          <button
+            class="primary wide"
+            id="prepare"
+            type="button"
+          >
+            Preview draft
+          </button>
+
+          <p class="hint">
+            Preview draft only displays your selected
+            local file and caption. It does not upload,
+            publish or change MySQL records.
+          </p>
+
+          <!-- NEW: GOOGLE DRIVE UPLOAD -->
+          <div class="drive-upload-section">
+            <h3>Google Drive automation</h3>
+
+            <p class="hint">
+              Enter a public HTTPS image URL to upload
+              the image through your local n8n workflow.
+              A file selected above is for preview only.
+            </p>
+
+            <label for="media-url">
+              Image URL
+            </label>
+
+            <input
+              type="url"
+              id="media-url"
+              placeholder="https://placehold.co/600x400.jpg"
+              autocomplete="off"
+            >
+
+            <button
+              class="primary wide"
+              type="button"
+              id="upload-drive"
+            >
+              Upload to Google Drive
+            </button>
+
+            <div
+              id="drive-result"
+              role="status"
+              aria-live="polite"
+            ></div>
+
+            <p class="hint">
+              This uploads media to Google Drive only.
+              It does not publish to Instagram or Facebook,
+              and it does not create a MySQL post record.
+            </p>
+          </div>
+          <!-- END GOOGLE DRIVE UPLOAD -->
+
+        </article>
+
+        <article class="panel preview-panel">
+          <h3>Post preview</h3>
+          <div id="draft" class="draft-empty">
+            Select a file and write a caption to preview
+            your draft.
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- MEDIA LIBRARY -->
+    <section class="page" id="media">
+      <div class="section-head">
+        <h2>Media library</h2>
+        <p>
+          Browse media metadata saved in your MySQL MEDIA table.
+        </p>
+      </div>
+
+      <article class="panel">
+        <div class="panel-head">
+          <h3>Saved media</h3>
+          <span id="media-count" class="counter">0 items</span>
+        </div>
+        <div id="media-container" class="table-wrap"></div>
+        <p class="hint">
+          Media URLs may refer to older records.
+          No cloud storage is required to view
+          this database metadata.
+        </p>
+      </article>
+    </section>
+
+    <!-- POST HISTORY -->
+    <section class="page" id="posts">
+      <div class="section-head">
+        <h2>Post history</h2>
+        <p>
+          Search and review your stored publishing records.
+        </p>
+      </div>
+
+      <article class="panel">
+        <div class="toolbar">
+          <input
+            id="post-search"
+            type="search"
+            placeholder="Search captions, status or post ID…"
+          >
+
+          <select id="post-filter">
+            <option value="all">All statuses</option>
+            <option value="Published">Published</option>
+            <option value="other">Other statuses</option>
+          </select>
+        </div>
+
+        <div id="posts-container" class="table-wrap"></div>
+      </article>
+    </section>
+
+    <!-- SOCIAL ACCOUNTS -->
+    <section class="page" id="accounts">
+      <div class="section-head">
+        <h2>Social accounts</h2>
+        <p>
+          Accounts currently registered in your database.
+        </p>
+      </div>
+      <div id="accounts-container" class="cards"></div>
+    </section>
+
+    <!-- WORKFLOWS -->
+    <section class="page" id="workflows">
+      <div class="section-head">
+        <h2>Workflow activity</h2>
+        <p>
+          Execution records from WORKFLOW_RUN.
+        </p>
+      </div>
+
+      <article class="panel">
+        <div id="workflows-container" class="table-wrap"></div>
+      </article>
+    </section>
+
+    <footer>
+      SocialFlow Automation Studio
+      <span>
+        Connected to your existing MySQL schema ·
+        Backend port 3000
+      </span>
+    </footer>
+
+  </main>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>

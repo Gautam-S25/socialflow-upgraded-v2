@@ -1,0 +1,9 @@
+node_modules/
+.DS_Store
+.env
+.env.*
+credentials.json
+*.save
+*.backup.*
+*-backup.*
+server.original.js
